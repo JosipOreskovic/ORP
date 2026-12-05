@@ -1,10 +1,34 @@
 # ORP – Organizator računovodstvenih poslova
 
-Web aplikacija za računovodstvene urede: evidencija klijenata (d.o.o./j.d.o.o., obrtnici, udruge),
-zadaci i bilješke, automatski generirani ponavljajući zadaci prema vrsti klijenta i zakonskim rokovima,
-podsjetnici te praćenje statusa, prioriteta i odgovorne osobe.
+## Tim
+- Josip Orešković
+- _(drugi član tima, ako postoji – upisati ime)_
 
-Projekt na kolegiju *Programsko inženjerstvo* (FIPU, 2025/2026).
+## Podaci o kolegiju
+- **Fakultet:** [Fakultet informatike u Puli](https://fipu.unipu.hr)
+- **Kolegij:** Programsko inženjerstvo – [ntankovic.unipu.hr/pi](http://ntankovic.unipu.hr/pi)
+- **Mentor:** doc. dr. sc. [Nikola Tanković](https://ntankovic.unipu.hr)
+- **Akademska godina:** 2025/2026
+
+## Opis funkcionalnosti
+ORP je web aplikacija za računovodstvene urede koja olakšava organizaciju svakodnevnih poslova:
+- evidencija klijenata (trgovačka društva d.o.o./j.d.o.o., obrtnici, udruge),
+- ručno dodavanje zadataka i bilješki uz klijente,
+- automatsko generiranje ponavljajućih zadataka prema vrsti klijenta i zakonskim rokovima,
+- podsjetnici na rokove i obavijesti o zadacima koji kasne,
+- praćenje statusa, prioriteta i odgovorne osobe za svaki zadatak,
+- uloge: voditelj servisa (uređuje predloške obveza) i računovođa.
+
+## Prototip
+Javni prototip sučelja (Figma): [ORP – prototip sučelja](https://www.figma.com/proto/IvPiuyVyFozpWyYUkFZp8T/ORP-%E2%80%93-prototip-su%C4%8Delja?node-id=2-17&starting-point-node-id=2%3A17&t=vlALxpDAO4zLkHze-1)
+Dijagrami se nalaze u `docs/diagrams/`.
+
+## Zaduženja po članu tima (planirano)
+Svaki član tima ovaj dio uređuje i commita za sebe.
+
+| Član | Planirana zaduženja |
+|------|---------------------|
+| Josip Orešković | _upisati zaduženja_ |
 
 ## Tehnologije
 Vue 3 (Composition API), Vite, Tailwind CSS, Pinia, Vue Router, Firebase (Auth + Firestore), Vitest.
@@ -18,8 +42,7 @@ npm test
 ```
 
 ## Dokumentacija
-Dijagrami (use case, klasni, sekvencijski, stanja, korisnički tok) nalaze se u `docs/diagrams/`,
-a prototip sučelja u `docs/ORP_prototip_sucelja.pdf`.
+Dijagrami (use case i klasni) nalaze se u `docs/diagrams/`.
 
 ## Status razvoja
 Razvoj ide u fazama (svaka faza je jedan commit): 1) struktura projekta, 2) prijava i raspored,
