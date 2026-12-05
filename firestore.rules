@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function prijavljen() { return request.auth != null; }
+    function voditelj() {
+      return prijavljen() &&
+        get(/databases/$(database)/documents/korisnici/$(request.auth.uid)).data.uloga == 'VODITELJ';
+    }
+
+    match /korisnici/{uid} {
+      allow read: if prijavljen();
+      allow create: if request.auth.uid == uid && request.resource.data.uloga == 'RACUNOVODJA';
+      allow update, delete: if voditelj();
+    }
+    match /predlosci/{id} {
+      allow read: if prijavljen();
+      allow write: if voditelj();
+    }
+    match /{coll}/{id} {
+      allow read, write: if prijavljen() && coll in ['klijenti', 'zadaci', 'biljeske', 'obavijesti'];
+    }
+  }
+}
