@@ -6,7 +6,10 @@ import { useAuthStore } from '../stores/auth'
 const auth = useAuthStore()
 const router = useRouter()
 
-const links = computed(() => [{ to: '/', label: 'Nadzorna ploča' }])
+const links = computed(() => [
+  { to: '/', label: 'Nadzorna ploča', exact: true },
+  { to: '/klijenti', label: 'Klijenti' },
+])
 
 async function odjava() {
   await auth.logout()
@@ -23,7 +26,7 @@ async function odjava() {
         :key="l.to"
         :to="l.to"
         class="rounded-lg px-3 py-2.5 font-medium text-indigo-100 hover:bg-white/10"
-        active-class="!bg-brand-600 !text-white"
+        :active-class="l.exact ? '' : '!bg-brand-600 !text-white'"
         exact-active-class="!bg-brand-600 !text-white"
       >
         {{ l.label }}

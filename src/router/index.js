@@ -9,6 +9,8 @@ const routes = [
     meta: { requiresAuth: true },
     children: [
       { path: '', name: 'nadzorna', component: () => import('../views/DashboardView.vue') },
+      { path: 'klijenti', name: 'klijenti', component: () => import('../views/ClientsView.vue') },
+      { path: 'klijenti/:id', name: 'klijent', component: () => import('../views/ClientDetailView.vue') },
     ],
   },
   { path: '/:pathMatch(.*)*', redirect: '/' },
