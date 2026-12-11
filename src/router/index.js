@@ -10,6 +10,7 @@ const routes = [
     children: [
       { path: '', name: 'nadzorna', component: () => import('../views/DashboardView.vue') },
       { path: 'klijenti', name: 'klijenti', component: () => import('../views/ClientsView.vue') },
+      { path: 'zadaci', name: 'zadaci', component: () => import('../views/TasksView.vue') },
       { path: 'klijenti/:id', name: 'klijent', component: () => import('../views/ClientDetailView.vue') },
     ],
   },

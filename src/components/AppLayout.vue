@@ -9,6 +9,7 @@ const router = useRouter()
 const links = computed(() => [
   { to: '/', label: 'Nadzorna ploča', exact: true },
   { to: '/klijenti', label: 'Klijenti' },
+  { to: '/zadaci', label: 'Zadaci' },
 ])
 
 async function odjava() {
