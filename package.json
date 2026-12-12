@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "deploy": "vite build && firebase deploy --only hosting,firestore:rules"
   },
   "dependencies": {
     "firebase": "^13.4.0",

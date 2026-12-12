@@ -42,7 +42,7 @@ npm test
 ```
 
 ## Dokumentacija
-Dijagrami (use case i klasni) nalaze se u `docs/diagrams/`.
+Cjelovita dokumentacija: [`docs/DOKUMENTACIJA.md`](docs/DOKUMENTACIJA.md). Dijagrami (use case i klasni) nalaze se u `docs/diagrams/`.
 
 ## Status razvoja
 Razvoj ide u fazama (svaka faza je jedan commit): 1) struktura projekta, 2) prijava i raspored,
@@ -67,3 +67,6 @@ Zadani predlošci obveza su primjeri; zakonske rokove treba provjeriti prije stv
 ## Testovi i CI
 `npm test` pokreće Vitest (domena, spremnici, zaštita ruta, komponente). GitHub Actions (`.github/workflows/ci.yml`)
 pri svakom pushu pokreće testove i build.
+
+## Objava (Firebase Hosting)
+`npx firebase-tools login` (jednom), zatim `npm run deploy` gradi aplikaciju i objavljuje je zajedno s Firestore pravilima. Projekt je zadan u `.firebaserc`.
