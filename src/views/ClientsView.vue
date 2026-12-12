@@ -14,9 +14,13 @@ const poruka = ref('')
 onMounted(() => clients.load())
 const popis = computed(() => clients.search(pretraga.value, vrsta.value))
 
-async function spremi(data) {
+async function spremi(data, { generiraj = true } = {}) {
   const novi = await clients.add(data)
   prikaziFormu.value = false
+  if (!generiraj) {
+    poruka.value = 'Klijent je spremljen (bez automatskih zadataka).'
+    return
+  }
   const n = await generateForClient(novi)
   poruka.value = n ? `Klijent je spremljen i generirano je ${n} zadataka.` : 'Klijent je spremljen.'
 }

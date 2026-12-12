@@ -16,10 +16,12 @@ const form = reactive({
   ...props.initial,
 })
 const errors = ref({})
+const jeNovi = !props.initial.naziv
+const generiraj = ref(true)
 
 function submit() {
   errors.value = validateClient(form)
-  if (Object.keys(errors.value).length === 0) emit('save', { ...form, naziv: form.naziv.trim() })
+  if (Object.keys(errors.value).length === 0) emit('save', { ...form, naziv: form.naziv.trim() }, { generiraj: generiraj.value })
 }
 </script>
 
@@ -51,6 +53,9 @@ function submit() {
         <input v-model="form.pausalist" type="checkbox" /> Paušalni obrt
       </label>
     </div>
+    <label v-if="jeNovi" class="flex items-center gap-2">
+      <input v-model="generiraj" type="checkbox" /> Automatski generiraj zadatke prema predlošcima
+    </label>
     <div class="flex gap-3">
       <button type="submit" class="rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white">Spremi</button>
       <button type="button" class="rounded-lg border border-slate-400 bg-white px-5 py-3 font-semibold"
