@@ -87,7 +87,7 @@ async function generirajSve() {
             <td class="p-3">{{ UVJETI[p.uvjet || ''] }}</td>
             <td class="p-3">{{ UCESTALOSTI[p.ucestalost] }}</td>
             <td class="p-3">{{ p.podsjetnikDana }} dana prije</td>
-            <td class="p-3"><button class="rounded-lg border border-red-300 bg-white px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50" @click="templates.remove(p.id)">Ukloni</button></td>
+            <td class="p-3"><button class="rounded-lg bg-red-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-800" @click="templates.remove(p.id)">Ukloni</button></td>
           </tr>
         </tbody>
       </table>

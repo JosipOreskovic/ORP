@@ -78,7 +78,7 @@ const datum = (iso) => new Date(iso).toLocaleDateString('hr-HR')
           </p>
         </div>
         <div class="flex gap-3">
-          <button class="rounded-lg border border-red-300 bg-white px-5 py-3 font-semibold text-red-700 hover:bg-red-50" @click="obrisiKlijenta">
+          <button class="rounded-lg bg-red-700 px-5 py-3 font-semibold text-white hover:bg-red-800" @click="obrisiKlijenta">
             Obriši klijenta
           </button>
           <button class="rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white" @click="prikaziFormu = true">
@@ -100,7 +100,7 @@ const datum = (iso) => new Date(iso).toLocaleDateString('hr-HR')
           <article v-for="n in biljeske" :key="n.id" class="border-t border-slate-200 pt-3 first:border-0 first:pt-0">
             <div class="text-sm text-slate-600">{{ datum(n.kreirano) }} · {{ n.autorIme }}</div>
             <p class="text-sm">{{ n.tekst }}</p>
-            <button class="mt-2 rounded-lg border border-red-300 bg-white px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50" @click="obrisiBiljesku(n)">Obriši</button>
+            <button class="mt-2 rounded-lg bg-red-700 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-800" @click="obrisiBiljesku(n)">Obriši</button>
           </article>
           <label class="block space-y-1.5">
             <span class="text-sm font-semibold">Nova bilješka</span>
