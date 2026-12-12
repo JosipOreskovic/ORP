@@ -57,7 +57,7 @@ async function spremi(data) {
 
     <div class="rounded-xl border border-slate-200 bg-white p-5">
       <p v-if="tasks.loading" class="text-slate-500">Učitavanje…</p>
-      <TaskTable v-else :tasks="popis" @status="(id, s) => tasks.setStatus(id, s)" />
+      <TaskTable v-else :tasks="popis" @status="(id, s) => tasks.setStatus(id, s)" @remove="(id) => tasks.remove(id)" />
     </div>
   </div>
 </template>

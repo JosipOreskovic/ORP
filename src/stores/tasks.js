@@ -51,5 +51,10 @@ export const useTasksStore = defineStore('tasks', {
       await removeItem('zadaci', id)
       this.items = this.items.filter((t) => t.id !== id)
     },
+    async removeForClient(klijentId) {
+      const ids = this.items.filter((t) => t.klijentId === klijentId).map((t) => t.id)
+      await Promise.all(ids.map((id) => removeItem('zadaci', id)))
+      this.items = this.items.filter((t) => t.klijentId !== klijentId)
+    },
   },
 })

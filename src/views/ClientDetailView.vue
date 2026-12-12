@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import TaskForm from '../components/TaskForm.vue'
 import TaskTable from '../components/TaskTable.vue'
 import { VRSTE_KLIJENTA } from '../domain/constants'
@@ -10,6 +10,7 @@ import { useNotesStore } from '../stores/notes'
 import { useTasksStore } from '../stores/tasks'
 
 const route = useRoute()
+const router = useRouter()
 const clients = useClientsStore()
 const tasks = useTasksStore()
 const notes = useNotesStore()
@@ -45,6 +46,19 @@ async function spremiBiljesku() {
   novaBiljeska.value = ''
 }
 
+async function obrisiKlijenta() {
+  const n = zadaci.value.length
+  const poruka = `Obrisati klijenta „${klijent.value.naziv}“ zajedno sa zadacima (${n}) i bilješkama (${biljeske.value.length})? Radnja se ne može poništiti.`
+  if (!window.confirm(poruka)) return
+  await Promise.all([tasks.removeForClient(klijent.value.id), notes.removeForClient(klijent.value.id)])
+  await clients.remove(klijent.value.id)
+  router.push({ name: 'klijenti' })
+}
+
+async function obrisiBiljesku(n) {
+  if (window.confirm('Obrisati ovu bilješku?')) await notes.remove(n.id)
+}
+
 const datum = (iso) => new Date(iso).toLocaleDateString('hr-HR')
 </script>
 
@@ -63,9 +77,14 @@ const datum = (iso) => new Date(iso).toLocaleDateString('hr-HR')
             · OIB {{ klijent.oib }}
           </p>
         </div>
-        <button class="rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white" @click="prikaziFormu = true">
-          Dodaj zadatak
-        </button>
+        <div class="flex gap-3">
+          <button class="rounded-lg border border-red-300 px-5 py-3 font-semibold text-red-700" @click="obrisiKlijenta">
+            Obriši klijenta
+          </button>
+          <button class="rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white" @click="prikaziFormu = true">
+            Dodaj zadatak
+          </button>
+        </div>
       </div>
 
       <TaskForm v-if="prikaziFormu" :klijent-id="klijent.id" @save="spremiZadatak" @cancel="prikaziFormu = false" />
@@ -73,7 +92,7 @@ const datum = (iso) => new Date(iso).toLocaleDateString('hr-HR')
       <div class="grid grid-cols-[3fr_2fr] items-start gap-6">
         <section class="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
           <h2 class="text-lg font-semibold">Zadaci klijenta</h2>
-          <TaskTable :tasks="zadaci" :show-client="false" @status="(id, s) => tasks.setStatus(id, s)" />
+          <TaskTable :tasks="zadaci" :show-client="false" @status="(id, s) => tasks.setStatus(id, s)" @remove="(id) => tasks.remove(id)" />
         </section>
         <section class="space-y-3 rounded-xl border border-slate-200 bg-white p-5">
           <h2 class="text-lg font-semibold">Bilješke</h2>
@@ -81,6 +100,7 @@ const datum = (iso) => new Date(iso).toLocaleDateString('hr-HR')
           <article v-for="n in biljeske" :key="n.id" class="border-t border-slate-200 pt-3 first:border-0 first:pt-0">
             <div class="text-sm text-slate-600">{{ datum(n.kreirano) }} · {{ n.autorIme }}</div>
             <p class="text-sm">{{ n.tekst }}</p>
+            <button class="mt-1 text-sm text-red-700 underline" @click="obrisiBiljesku(n)">Obriši</button>
           </article>
           <label class="block space-y-1.5">
             <span class="text-sm font-semibold">Nova bilješka</span>

@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { addItem, listDocs } from '../services/db'
+import { addItem, listDocs, removeItem } from '../services/db'
 
 export const useNotesStore = defineStore('notes', {
   state: () => ({ items: [], loaded: false }),
@@ -23,6 +23,15 @@ export const useNotesStore = defineStore('notes', {
       })
       this.items.push(n)
       return n
+    },
+    async remove(id) {
+      await removeItem('biljeske', id)
+      this.items = this.items.filter((n) => n.id !== id)
+    },
+    async removeForClient(klijentId) {
+      const ids = this.items.filter((n) => n.klijentId === klijentId).map((n) => n.id)
+      await Promise.all(ids.map((id) => removeItem('biljeske', id)))
+      this.items = this.items.filter((n) => n.klijentId !== klijentId)
     },
   },
 })

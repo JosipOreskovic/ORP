@@ -4,7 +4,11 @@ import { effectiveStatus, formatRok } from '../domain/tasks'
 import StatusChip from './StatusChip.vue'
 
 defineProps({ tasks: { type: Array, required: true }, showClient: { type: Boolean, default: true } })
-const emit = defineEmits(['status'])
+const emit = defineEmits(['status', 'remove'])
+
+function obrisi(t) {
+  if (window.confirm(`Obrisati zadatak „${t.naslov}“?`)) emit('remove', t.id)
+}
 const ODABIR = ['NOVO', 'U_TIJEKU', 'CEKA_KLIJENTA', 'ZAVRSENO']
 </script>
 
@@ -15,7 +19,7 @@ const ODABIR = ['NOVO', 'U_TIJEKU', 'CEKA_KLIJENTA', 'ZAVRSENO']
       <tr>
         <th class="p-2">Zadatak</th>
         <th v-if="showClient" class="p-2">Klijent</th>
-        <th class="p-2">Rok</th><th class="p-2">Prioritet</th><th class="p-2">Odgovoran</th><th class="p-2">Status</th>
+        <th class="p-2">Rok</th><th class="p-2">Prioritet</th><th class="p-2">Odgovoran</th><th class="p-2">Status</th><th class="p-2"><span class="sr-only">Radnje</span></th>
       </tr>
     </thead>
     <tbody>
@@ -37,6 +41,11 @@ const ODABIR = ['NOVO', 'U_TIJEKU', 'CEKA_KLIJENTA', 'ZAVRSENO']
               <option v-for="s in ODABIR" :key="s" :value="s">{{ STATUSI[s] }}</option>
             </select>
           </div>
+        </td>
+        <td class="p-3">
+          <button class="text-sm text-red-700 underline" :aria-label="`Obriši zadatak ${t.naslov}`" @click="obrisi(t)">
+            Obriši
+          </button>
         </td>
       </tr>
     </tbody>
