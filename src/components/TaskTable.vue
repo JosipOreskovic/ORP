@@ -43,7 +43,7 @@ const ODABIR = ['NOVO', 'U_TIJEKU', 'CEKA_KLIJENTA', 'ZAVRSENO']
           </div>
         </td>
         <td class="p-3">
-          <button class="text-sm text-red-700 underline" :aria-label="`Obriši zadatak ${t.naslov}`" @click="obrisi(t)">
+          <button class="rounded-lg border border-red-300 bg-white px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50" :aria-label="`Obriši zadatak ${t.naslov}`" @click="obrisi(t)">
             Obriši
           </button>
         </td>
