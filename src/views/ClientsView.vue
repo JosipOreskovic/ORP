@@ -2,19 +2,23 @@
 import { computed, onMounted, ref } from 'vue'
 import ClientForm from '../components/ClientForm.vue'
 import { VRSTE_KLIJENTA } from '../domain/constants'
+import { generateForClient } from '../services/generation'
 import { useClientsStore } from '../stores/clients'
 
 const clients = useClientsStore()
 const pretraga = ref('')
 const vrsta = ref('')
 const prikaziFormu = ref(false)
+const poruka = ref('')
 
 onMounted(() => clients.load())
 const popis = computed(() => clients.search(pretraga.value, vrsta.value))
 
 async function spremi(data) {
-  await clients.add(data)
+  const novi = await clients.add(data)
   prikaziFormu.value = false
+  const n = await generateForClient(novi)
+  poruka.value = n ? `Klijent je spremljen i generirano je ${n} zadataka.` : 'Klijent je spremljen.'
 }
 </script>
 
@@ -27,6 +31,7 @@ async function spremi(data) {
       </button>
     </div>
 
+    <p v-if="poruka" class="rounded-lg bg-green-50 p-3 text-green-800" role="status">{{ poruka }}</p>
     <ClientForm v-if="prikaziFormu" @save="spremi" @cancel="prikaziFormu = false" />
 
     <div class="flex gap-3 rounded-xl border border-slate-200 bg-white p-5">

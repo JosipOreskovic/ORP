@@ -10,6 +10,7 @@ const links = computed(() => [
   { to: '/', label: 'Nadzorna ploča', exact: true },
   { to: '/klijenti', label: 'Klijenti' },
   { to: '/zadaci', label: 'Zadaci' },
+  ...(auth.isVoditelj ? [{ to: '/predlosci', label: 'Predlošci obveza' }] : []),
 ])
 
 async function odjava() {

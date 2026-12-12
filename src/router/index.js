@@ -11,6 +11,7 @@ const routes = [
       { path: '', name: 'nadzorna', component: () => import('../views/DashboardView.vue') },
       { path: 'klijenti', name: 'klijenti', component: () => import('../views/ClientsView.vue') },
       { path: 'zadaci', name: 'zadaci', component: () => import('../views/TasksView.vue') },
+      { path: 'predlosci', name: 'predlosci', component: () => import('../views/TemplatesView.vue'), meta: { requiresVoditelj: true } },
       { path: 'klijenti/:id', name: 'klijent', component: () => import('../views/ClientDetailView.vue') },
     ],
   },
