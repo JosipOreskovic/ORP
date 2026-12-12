@@ -47,3 +47,23 @@ Dijagrami (use case i klasni) nalaze se u `docs/diagrams/`.
 ## Status razvoja
 Razvoj ide u fazama (svaka faza je jedan commit): 1) struktura projekta, 2) prijava i raspored,
 3) klijenti, 4) zadaci i bilješke, 5) predlošci, automatsko generiranje i obavijesti, 6) testovi, CI i dokumentacija.
+
+## Postavljanje Firebasea
+1. U [Firebase konzoli](https://console.firebase.google.com) napravi projekt, uključi **Authentication → Email/Password** i **Firestore**.
+2. Kopiraj konfiguraciju web aplikacije u `.env` (vidi `.env.example`).
+3. Postavi pravila iz `firestore.rules` (Firestore → Rules).
+4. Napravi korisnike u Authentication. Prvi unos u kolekciji `korisnici` nastaje pri prvoj prijavi s ulogom `RACUNOVODJA`;
+   voditelju servisa ručno promijeni polje `uloga` u `VODITELJ` (voditelj uređuje predloške obveza).
+
+## Arhitektura
+- `src/domain/` – čista poslovna logika bez ovisnosti o Vueu/Firebaseu (validacija OIB-a, rokovi, generiranje zadataka, obavijesti). Najviše testirani dio.
+- `src/services/` – jedini sloj koji poznaje Firebase SDK (`db.js`, `auth.js`).
+- `src/stores/` – Pinia spremnici (klijenti, zadaci, bilješke, predlošci, korisnici, autentikacija).
+- `src/views/`, `src/components/` – sučelje; rute i zaštita po ulozi u `src/router/`.
+
+Obavijesti (kasne li zadaci ili im se bliži rok) izvode se iz zadataka u trenutku prikaza, pa se ne pohranjuju zasebno u bazu.
+Zadani predlošci obveza su primjeri; zakonske rokove treba provjeriti prije stvarne uporabe.
+
+## Testovi i CI
+`npm test` pokreće Vitest (domena, spremnici, zaštita ruta, komponente). GitHub Actions (`.github/workflows/ci.yml`)
+pri svakom pushu pokreće testove i build.
